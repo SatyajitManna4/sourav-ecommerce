@@ -1,0 +1,66 @@
+<?php namespace App\Controllers;
+
+use App\Models\UserModel;
+
+class AuthController extends BaseController
+{
+    public function signin()
+    {
+         return view('SigninView');   
+    }
+
+    public function auth()
+    {
+        $rules =[
+            'user_email' => 'required|valid_email',
+            'user_password' => 'required|min_length[6]',
+        ];
+        if(!$this->validate( $rules))
+            {
+                return redirect()->back()->withInput()->with('errors' , $this->validator->getErrors());
+            }
+
+            $userModel = new UserModel();
+            $user = $userModel->where('user_email' , $this->request->getPost('user_email'))->first();
+             if(!$user || !password_verify($this->request->getPost('user_password'),$user['user_password']))
+            {
+                return redirect()->back()->withInput()->with('error','invalid email or password');
+            }
+            
+                session()->set([
+                    'user_id' => $user['user_id'],
+                     'islogged_in' => true,
+                ]);
+                return redirect()->to('wishlist');
+    }
+    public function signup()
+    {
+        return view('signUpView');
+    }
+    public function store()
+    {
+        $rules=[
+            'user_name' => 'required|alpha_numeric|min_length[1]|max_length[100]',
+            'user_email' => 'required|valid_email|is_unique[users.user_email]',
+            'user_password' => 'required|min_length[6]',
+            'user_phone' => 'required|numeric|min_length[10]|max_length[10]',
+            'confirm_password' => 'required|matches[user_password]',
+        ];
+        if(!$this->validate($rules))
+            {
+                return redirect()->back()->withInput()->with('errors' , $this->validator->getErrors());
+            }
+
+        $userModel = new UserModel();
+            
+        $data =[
+            'user_name' => trim((String) $this->request->getPost('user_name')),
+            'user_email' => trim((String) $this->request->getPost('user_email')),
+            'user_phone' => $this->request->getPost('user_phone'),
+            'user_password' => password_hash($this->request->getPost('user_password') , PASSWORD_DEFAULT),
+            
+        ]; 
+            $userModel->save($data);
+            return redirect()->to(base_url('/'))->withInput()->with('status','Registered successfully');
+    }
+}
