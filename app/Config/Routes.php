@@ -3,16 +3,19 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'AuthController::signin');
-$routes->post('signin','AuthController::auth');
 
-$routes->get('home','WishlistController::home');
-$routes->get('wishlist' , 'WishlistController::WishList');
-$routes->post('wishlist-add' , 'WishlistController::add');
-$routes->post('wishlist/remove/(:num)', 'WishlistController::remove/$1');
+// 1. Public Home Page first
+$routes->get('/', 'WishlistController::home');
+$routes->get('home', 'WishlistController::home');
 
+// 2. Auth Routes
+$routes->get('signin', 'AuthController::signin');
+$routes->post('signin', 'AuthController::auth');
 $routes->get('signup', 'AuthController::signup');
-$routes->post('form-submit','AuthController::store');
+$routes->post('form-submit', 'AuthController::store');
+$routes->get('logout', 'AuthController::logout');
 
-
-
+// 3. Wishlist Routes
+$routes->get('wishlist', 'WishlistController::WishList');
+$routes->post('wishlist-add', 'WishlistController::add');
+$routes->post('wishlist/remove/(:num)', 'WishlistController::remove/$1');

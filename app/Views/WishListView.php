@@ -19,7 +19,7 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
-            <a class="navbar-brand" href="<?= base_url('/') ?>">← Back to Signin</a>
+            <a class="navbar-brand" href="<?= base_url('/') ?>">← Back</a>
             <span class="navbar-text text-white">My Wishlist</span>
         </div>
     </nav>

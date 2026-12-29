@@ -60,3 +60,101 @@ DEBUG - 2026-12-29 10:28:36 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2026-12-29 10:29:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-29 10:29:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-29 10:29:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-29 11:02:18 --> Duplicate entry '1' for key 'products.PRIMARY'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 331.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(331): mysqli->query('INSERT INTO `products` (`product_description`, `product_id`, `product_imgurl`, `product_name`, `product_price`)
+VALUES (\'good quality product.\',1,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'shirt\',999), (\'good quality product.\',2,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'t-shirt\',999), (\'good quality product.\',3,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',4,\'https://m.media-amazon.com/images/I/51t76ewGTaL._SL1439_.jpg\',\'black jeans\',1299.99), (\'good quality product.\',5,\'https://m.media-amazon.com/images/I/51CiKEGaGZL._SY879_.jpg\',\'sweat shirt\',1299.99), (\'good quality product.\',6,\'https://m.media-amazon.com/images/I/61I2k7pSO5L._SY879_.jpg\',\'green oversized sweatshirt\',1299.99), (\'good quality product.\',7,\'https://m.media-amazon.com/images/I/41Kw0X7pkEL.jpg\',\'jacket\',1299.99), (\'good quality product.\',8,\'https://m.media-amazon.com/images/I/71VsRu6e5zL._SY879_.jpg\',\'half shirt\',1299.99), (\'good quality product.\',9,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',10,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',11,\'https://m.media-amazon.com/images/I/31xdIf2hJqL._SY300_SX300_QL70_FMwebp_.jpg\',\'glooves\',1299.99), (\'good quality product.\',12,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99)', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `products` (`product_description`, `product_id`, `product_imgurl`, `product_name`, `product_price`)
+VALUES (\'good quality product.\',1,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'shirt\',999), (\'good quality product.\',2,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'t-shirt\',999), (\'good quality product.\',3,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',4,\'https://m.media-amazon.com/images/I/51t76ewGTaL._SL1439_.jpg\',\'black jeans\',1299.99), (\'good quality product.\',5,\'https://m.media-amazon.com/images/I/51CiKEGaGZL._SY879_.jpg\',\'sweat shirt\',1299.99), (\'good quality product.\',6,\'https://m.media-amazon.com/images/I/61I2k7pSO5L._SY879_.jpg\',\'green oversized sweatshirt\',1299.99), (\'good quality product.\',7,\'https://m.media-amazon.com/images/I/41Kw0X7pkEL.jpg\',\'jacket\',1299.99), (\'good quality product.\',8,\'https://m.media-amazon.com/images/I/71VsRu6e5zL._SY879_.jpg\',\'half shirt\',1299.99), (\'good quality product.\',9,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',10,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',11,\'https://m.media-amazon.com/images/I/31xdIf2hJqL._SY300_SX300_QL70_FMwebp_.jpg\',\'glooves\',1299.99), (\'good quality product.\',12,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99)')
+ 3 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `products` (`product_description`, `product_id`, `product_imgurl`, `product_name`, `product_price`)
+VALUES (\'good quality product.\',1,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'shirt\',999), (\'good quality product.\',2,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'t-shirt\',999), (\'good quality product.\',3,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',4,\'https://m.media-amazon.com/images/I/51t76ewGTaL._SL1439_.jpg\',\'black jeans\',1299.99), (\'good quality product.\',5,\'https://m.media-amazon.com/images/I/51CiKEGaGZL._SY879_.jpg\',\'sweat shirt\',1299.99), (\'good quality product.\',6,\'https://m.media-amazon.com/images/I/61I2k7pSO5L._SY879_.jpg\',\'green oversized sweatshirt\',1299.99), (\'good quality product.\',7,\'https://m.media-amazon.com/images/I/41Kw0X7pkEL.jpg\',\'jacket\',1299.99), (\'good quality product.\',8,\'https://m.media-amazon.com/images/I/71VsRu6e5zL._SY879_.jpg\',\'half shirt\',1299.99), (\'good quality product.\',9,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',10,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',11,\'https://m.media-amazon.com/images/I/31xdIf2hJqL._SY300_SX300_QL70_FMwebp_.jpg\',\'glooves\',1299.99), (\'good quality product.\',12,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99)')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1853): CodeIgniter\Database\BaseConnection->query('INSERT INTO `products` (`product_description`, `product_id`, `product_imgurl`, `product_name`, `product_price`)
+VALUES (\'good quality product.\',1,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'shirt\',999), (\'good quality product.\',2,\'https://m.media-amazon.com/images/I/51j7uuN1+gL.jpg\',\'t-shirt\',999), (\'good quality product.\',3,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',4,\'https://m.media-amazon.com/images/I/51t76ewGTaL._SL1439_.jpg\',\'black jeans\',1299.99), (\'good quality product.\',5,\'https://m.media-amazon.com/images/I/51CiKEGaGZL._SY879_.jpg\',\'sweat shirt\',1299.99), (\'good quality product.\',6,\'https://m.media-amazon.com/images/I/61I2k7pSO5L._SY879_.jpg\',\'green oversized sweatshirt\',1299.99), (\'good quality product.\',7,\'https://m.media-amazon.com/images/I/41Kw0X7pkEL.jpg\',\'jacket\',1299.99), (\'good quality product.\',8,\'https://m.media-amazon.com/images/I/71VsRu6e5zL._SY879_.jpg\',\'half shirt\',1299.99), (\'good quality product.\',9,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',10,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99), (\'good quality product.\',11,\'https://m.media-amazon.com/images/I/31xdIf2hJqL._SY300_SX300_QL70_FMwebp_.jpg\',\'glooves\',1299.99), (\'good quality product.\',12,\'https://m.media-amazon.com/images/I/61dFcpPdJkL._AC_UL480_FMwebp_QL65_.jpg\',\'jeans\',1299.99)', null, false)
+ 5 SYSTEMPATH\Database\BaseBuilder.php(2248): CodeIgniter\Database\BaseBuilder->batchExecute('_insertBatch', 100)
+ 6 APPPATH\Database\Seeds\ProductSeeder.php(99): CodeIgniter\Database\BaseBuilder->insertBatch([...])
+ 7 SYSTEMPATH\Database\Seeder.php(155): App\Database\Seeds\ProductSeeder->run()
+ 8 SYSTEMPATH\Commands\Database\Seed.php(79): CodeIgniter\Database\Seeder->call('App\\Database\\Seeds\\ProductSeeder')
+ 9 SYSTEMPATH\CLI\Commands.php(72): CodeIgniter\Commands\Database\Seed->run([])
+10 SYSTEMPATH\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('db:seed', [...])
+11 SYSTEMPATH\Boot.php(461): CodeIgniter\CLI\Console->run()
+12 SYSTEMPATH\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+13 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+DEBUG - 2026-12-29 11:17:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:19:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:19:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:27:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:28:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:28:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:28:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:29:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:38:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:39:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:39:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:40:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:40:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:40:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:40:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:40:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:41:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:41:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:45:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:48:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:48:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:54:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:54:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:54:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:54:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:54:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:55:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:56:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:56:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:56:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:56:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:57:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:58:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:58:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 11:59:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:00:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:07:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:07:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:07:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:08:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:08:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:08:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:08:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:16:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:16:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:16:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:16:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:17:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:17:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:17:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:17:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:17:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:17:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:18:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:18:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:20:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:21:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:21:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:24:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:24:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:25:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:25:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:25:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:25:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:25:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:25:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:26:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:26:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:27:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:28:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:28:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:28:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:28:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:29:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:29:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:29:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:29:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:29:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-29 12:29:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

@@ -35,6 +35,11 @@ class WishlistController extends BaseController
             $exists = $wishlistModel->where('user_id', $userId)
                                     ->where('product_id', $productId)
                                     ->first();
+                
+            if ($exists)
+                {
+                    return redirect()->to(site_url('home'))->with('info', 'This item is already in your wishlist.');
+                }
 
             if (!$exists) {
                 $wishlistModel->insert([
@@ -49,26 +54,24 @@ class WishlistController extends BaseController
         return redirect()->to(site_url('home'))->with('success', 'Added to session wishlist! Log in to save permanently.');
     }
 
-    public function WishList()
+        public function WishList()
     {
         $userId = session()->get('user_id');
-        $productModel = new ProductModel();
 
-        if ($userId) {
-            // Logged-in user: Fetch from Database & keep Session synced
-            $wishlistModel = new WishlistModel();
-            $data['wishlistItems'] = $wishlistModel->getUserWishlist($userId);
-            session()->set('wishlist', array_column($data['wishlistItems'], 'product_id'));
-        } else {
-            // Guest user: Fetch product details using IDs stored in Session
-            $sessionIds = session()->get('wishlist') ?? [];
-            $data['wishlistItems'] = !empty($sessionIds) 
-                ? $productModel->whereIn('product_id', $sessionIds)->findAll() 
-                : [];
+        // Require sign-in when clicking the WishList button
+        if (!$userId) {
+            session()->set('redirect_after_login', site_url('wishlist'));
+            return redirect()->to(site_url('signin'))->with('error', 'Please sign in to view your wishlist.');
         }
+
+        // Logged-in user: Fetch from Database & keep Session synced
+        $wishlistModel = new WishlistModel();
+        $data['wishlistItems'] = $wishlistModel->getUserWishlist($userId);
+        session()->set('wishlist', array_column($data['wishlistItems'], 'product_id'));
 
         return view('WishListView', $data);
     }
+
     public function remove($productId)
     {
         $userId = session()->get('user_id');

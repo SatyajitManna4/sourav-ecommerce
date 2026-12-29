@@ -25,15 +25,34 @@
 </div>
 
 <!-- Navbar -->
+<!-- Navbar -->
 <nav class="navbar navbar-light" style="background-color: #4198d5;">
     <div class="container">
-        <a class="navbar-brand" href="<?= base_url('/') ?>">Shop</a>
-        
-        <a class="btn btn-outline-light" href="<?= base_url('wishlist') ?>" style="background-color: #052842;">
-            <i class="fa-regular fa-heart"></i> WishList
-        </a>
+        <a class="navbar-brand text-white fw-bold" href="<?= base_url('/') ?>">Shopp</a>
+        <div class="d-flex align-items-center">
+            <a class="btn btn-outline-light" href="<?= site_url('wishlist') ?>" style="background-color: #052842;">
+                <i class="fa fa-heart-o"></i> WishList
+                <?php if (!empty(session()->get('wishlist'))): ?>
+                    <span class="badge bg-danger ms-1"><?= count(session()->get('wishlist')) ?></span>
+                <?php endif; ?>
+            </a>
+
+            <?php if (session()->get('islogged_in')): ?>
+                <a class="btn btn-outline-light btn-sm ms-2" href="<?= site_url('logout') ?>">Log Out</a>
+            <?php else: ?>
+                <a class="btn btn-light btn-sm ms-2" href="<?= site_url('signin') ?>">Sign In</a>
+            <?php endif; ?>
+        </div>
     </div>
 </nav>
+
+
+<?php if (session()->getFlashdata('success')): ?>
+    <div class="alert alert-success"><?= esc(session()->getFlashdata('success')) ?></div>
+    <!-- <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; font-size: 20px; font-weight: bold; cursor: pointer; color: inherit;">
+            &times;
+        </button> -->
+<?php endif; ?>
 
 
     <div class="container my-4">
