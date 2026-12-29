@@ -43,19 +43,19 @@ class UserTable extends Migration
 
             'created_at' =>[
                 'type' => 'DATETIME',
-                'DEFAULT' => new RawSql('CURRENT_TIMESTAMP'),
+                'default' => new RawSql('CURRENT_TIMESTAMP'),
                 'null' => false,
             ],
 
             'updated_at' =>[
                 'type' => 'DATETIME',
-                'default' => new RawSql('CURRENT_TIMESTAMP'),
+                'default' => null,
                 'null' => false,
             ],
 
             'deleted_at' =>[
                 'type'=> 'DATETIME',
-                'default' => new RawSql('CURRENT_TIMESTAMP'),
+                'default' => null,
                 'null' > true,    
             ]
         ]);

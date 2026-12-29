@@ -31,11 +31,11 @@ class AuthController extends BaseController
                     'user_id' => $user['user_id'],
                      'islogged_in' => true,
                 ]);
-                return redirect()->to('wishlist');
+                return redirect()->to(base_url('home'));
     }
     public function signup()
     {
-        return view('signUpView');
+        return view('SignUpView');
     }
     public function store()
     {

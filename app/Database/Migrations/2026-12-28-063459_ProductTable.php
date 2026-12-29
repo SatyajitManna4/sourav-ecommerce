@@ -46,13 +46,13 @@ class ProductTable extends Migration
 
             'updated_at' =>[
                 'type' => 'DATETIME',
-                'default' => new RawSql('CURRENT_TIMESTAMP'),
+                'default' => null,
                 'null' => false,
             ],
 
             'deleted_at' =>[
                 'type' => 'DATETIME',
-                'default' => new RawSql('CURRENT_TIMESTAMP'),
+                'default' => null,
                 'null' => false,
             ],
 
