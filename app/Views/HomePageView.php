@@ -95,6 +95,17 @@
 </div>
 
 <script>
+// Helper to render Bootstrap flash message dynamically
+function showFlashMessage(message, type = 'success') {
+    const container = document.getElementById('ajax-flash-container');
+    container.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show d-flex justify-content-between align-items-center" role="alert">
+            <span>${message}</span>
+            <button type="button" class="btn-close" onclick="this.parentElement.remove()" aria-label="Close"></button>
+        </div>
+    `;
+}
+
 document.querySelectorAll('.wishlist-btn').forEach(button => {
     button.addEventListener('click', function () {
         const productId = this.getAttribute('data-product-id');
@@ -114,7 +125,6 @@ document.querySelectorAll('.wishlist-btn').forEach(button => {
         })
         .then(response => response.json())
         .then(data => {
-            // Update CSRF hash for subsequent clicks
             if (data.csrf) {
                 csrfInput.value = data.csrf;
             }
@@ -123,13 +133,14 @@ document.querySelectorAll('.wishlist-btn').forEach(button => {
                 icon.classList.remove('fa-heart-o', 'text-secondary');
                 icon.classList.add('fa-heart', 'text-danger');
                 this.title = 'Remove from Wishlist';
+                showFlashMessage(data.message || 'Item added to wishlist!', 'success');
             } else if (data.status === 'removed') {
                 icon.classList.remove('fa-heart', 'text-danger');
                 icon.classList.add('fa-heart-o', 'text-secondary');
                 this.title = 'Add to Wishlist';
+                showFlashMessage(data.message || 'Item removed from wishlist!', 'warning');
             }
 
-            // Update Navbar Badge Count
             const badge = document.getElementById('wishlist-count');
             if (data.count > 0) {
                 badge.textContent = data.count;
@@ -143,6 +154,9 @@ document.querySelectorAll('.wishlist-btn').forEach(button => {
     });
 });
 </script>
+
+
+    <!-- <script src="https://jsdelivr.net" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
 
 </body>
 </html>

@@ -24,11 +24,18 @@
         </div>
     </nav>
 
+    <div>
+         <?php $wishlistSession = session()->get('wishlist') ?? []; ?>
+        <h3>Products added:
+            <span> <?= count($wishlistSession) ?></span>
+        </h3>
+    </div>
+
     <div class="container my-4">
         <?php if (session()->getFlashdata('success')): ?>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <?= esc(session()->getFlashdata('success')) ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" onclick="this.parentElement.remove()" aria-label="Close"></button>
             </div>
         <?php endif; ?>
 
