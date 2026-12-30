@@ -7,12 +7,21 @@ use App\Models\WishlistModel;
 
 class WishlistController extends BaseController
 {
-    public function home()
-    {
-        $productModel = new ProductModel();
-        $data['products'] = $productModel->findAll();
-        return view('HomePageView', $data);
+   public function home()
+{
+    $productModel = new ProductModel();
+    $data['products'] = $productModel->findAll();
+
+    $userId = session()->get('user_id');
+    if ($userId) {
+        $wishlistModel = new WishlistModel();
+        $savedItems = $wishlistModel->where('user_id', $userId)->findAll();
+        session()->set('wishlist', array_column($savedItems, 'product_id'));
     }
+
+    return view('HomePageView', $data);
+}
+
 
     public function toggle()
     {
@@ -33,15 +42,15 @@ class WishlistController extends BaseController
         $userId          = session()->get('user_id');
         $wishlistModel   = $userId ? new WishlistModel() : null;
 
-        // Check if already in wishlist -> REMOVE
+
         if (in_array($productId, $sessionWishlist)) {
             $sessionWishlist = array_values(array_diff($sessionWishlist, [$productId]));
             session()->set('wishlist', $sessionWishlist);
 
             if ($userId) {
                 $wishlistModel->where('user_id', $userId)
-                              ->where('product_id', $productId)
-                              ->delete();
+                    ->where('product_id', $productId)
+                    ->delete();
             }
 
             return $this->response->setJSON([
@@ -52,14 +61,14 @@ class WishlistController extends BaseController
             ]);
         }
 
-        // Not in wishlist -> ADD
+
         $sessionWishlist[] = $productId;
         session()->set('wishlist', $sessionWishlist);
 
         if ($userId) {
             $exists = $wishlistModel->where('user_id', $userId)
-                                    ->where('product_id', $productId)
-                                    ->first();
+                ->where('product_id', $productId)
+                ->first();
             if (!$exists) {
                 $wishlistModel->insert([
                     'user_id'    => $userId,
@@ -80,18 +89,23 @@ class WishlistController extends BaseController
     {
         $userId = session()->get('user_id');
 
-        if (!$userId) {
-            session()->set('redirect_after_login', site_url('wishlist'));
-            return redirect()->to(site_url('signin'))->with('error', 'Please sign in to view your wishlist.');
+        if ($userId) {
+            $wishlistModel = new WishlistModel();
+            $data['wishlistItems'] = $wishlistModel->getUserWishlist($userId);
+            session()->set('wishlist', array_column($data['wishlistItems'], 'product_id'));
+        } else {
+            $sessionWishlist = session()->get('wishlist') ?? [];
+            if (!empty($sessionWishlist)) {
+                $productModel = new ProductModel();
+                $data['wishlistItems'] = $productModel->whereIn('product_id', $sessionWishlist)->findAll();
+            } else {
+                $data['wishlistItems'] = [];
+            }
         }
-
-        $wishlistModel = new WishlistModel();
-        $data['wishlistItems'] = $wishlistModel->getUserWishlist($userId);
-
-        session()->set('wishlist', array_column($data['wishlistItems'], 'product_id'));
 
         return view('WishListView', $data);
     }
+
 
     public function remove($productId)
     {
@@ -104,8 +118,8 @@ class WishlistController extends BaseController
         if ($userId) {
             $wishlistModel = new WishlistModel();
             $wishlistModel->where('user_id', $userId)
-                          ->where('product_id', $productId)
-                          ->delete();
+                ->where('product_id', $productId)
+                ->delete();
         }
 
         return redirect()->to('wishlist')->with('success', 'Item removed from wishlist.');

@@ -9,6 +9,9 @@ class AuthController extends BaseController
 {
     public function signin()
     {
+        if (session()->get('islogged_in')) {
+            return redirect()->to(site_url('home'));
+        }
         return view('SigninView');
     }
 
@@ -30,20 +33,22 @@ class AuthController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Invalid email or password');
         }
 
-        
+
         session()->set([
             'user_id'     => $user['user_id'],
             'islogged_in' => true,
         ]);
 
-        
+
+        $wishlistModel = new WishlistModel();
         $sessionWishlist = session()->get('wishlist') ?? [];
+
+        // 1. Save any items clicked before login into the database
         if (!empty($sessionWishlist)) {
-            $wishlistModel = new WishlistModel();
             foreach ($sessionWishlist as $productId) {
                 $exists = $wishlistModel->where('user_id', $user['user_id'])
-                                        ->where('product_id', $productId)
-                                        ->first();
+                    ->where('product_id', $productId)
+                    ->first();
                 if (!$exists) {
                     $wishlistModel->insert([
                         'user_id'    => $user['user_id'],
@@ -53,15 +58,22 @@ class AuthController extends BaseController
             }
         }
 
-        
+        // 2. Fetch ALL saved wishlist items (previous + newly added) and update session
+        $allSavedItems = $wishlistModel->where('user_id', $user['user_id'])->findAll();
+        session()->set('wishlist', array_column($allSavedItems, 'product_id'));
+
+
         $redirectUrl = session()->get('redirect_after_login') ?? site_url('home');
-        // session()->remove('redirect_after_login');
+        session()->remove('redirect_after_login');
 
         return redirect()->to($redirectUrl);
     }
 
     public function signup()
     {
+        if (session()->get('islogged_in')) {
+            return redirect()->to(site_url('home'));
+        }
         return view('SignUpView');
     }
 
