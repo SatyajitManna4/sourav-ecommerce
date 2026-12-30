@@ -14,59 +14,80 @@ class WishlistController extends BaseController
         return view('HomePageView', $data);
     }
 
-    public function add()
+    public function toggle()
     {
+        if (!$this->request->isAJAX()) {
+            return $this->response->setStatusCode(400)->setJSON(['status' => 'error', 'message' => 'Invalid request']);
+        }
+
         $productId = (int) $this->request->getPost('product_id');
         if (!$productId) {
-            return redirect()->back()->with('error', 'Invalid product.');
+            return $this->response->setJSON([
+                'status'  => 'error',
+                'message' => 'Invalid product.',
+                'csrf'    => csrf_hash()
+            ]);
         }
 
-        // STEP 1: Always store in Session first
         $sessionWishlist = session()->get('wishlist') ?? [];
-        if (!in_array($productId, $sessionWishlist)) {
-            $sessionWishlist[] = $productId;
+        $userId          = session()->get('user_id');
+        $wishlistModel   = $userId ? new WishlistModel() : null;
+
+        // Check if already in wishlist -> REMOVE
+        if (in_array($productId, $sessionWishlist)) {
+            $sessionWishlist = array_values(array_diff($sessionWishlist, [$productId]));
             session()->set('wishlist', $sessionWishlist);
+
+            if ($userId) {
+                $wishlistModel->where('user_id', $userId)
+                              ->where('product_id', $productId)
+                              ->delete();
+            }
+
+            return $this->response->setJSON([
+                'status'  => 'removed',
+                'count'   => count($sessionWishlist),
+                'message' => 'Removed from wishlist',
+                'csrf'    => csrf_hash()
+            ]);
         }
 
-        // STEP 2: If logged in, immediately save session item to Database
-        $userId = session()->get('user_id');
+        // Not in wishlist -> ADD
+        $sessionWishlist[] = $productId;
+        session()->set('wishlist', $sessionWishlist);
+
         if ($userId) {
-            $wishlistModel = new WishlistModel();
             $exists = $wishlistModel->where('user_id', $userId)
                                     ->where('product_id', $productId)
                                     ->first();
-                
-            if ($exists)
-                {
-                    return redirect()->to(site_url('home'))->with('info', 'This item is already in your wishlist.');
-                }
-
             if (!$exists) {
                 $wishlistModel->insert([
                     'user_id'    => $userId,
                     'product_id' => $productId,
                 ]);
             }
-            return redirect()->to(site_url('home'))->with('success', 'Product saved to your wishlist!');
         }
 
-        // If guest, keep in session and let them know it will sync on login
-        return redirect()->to(site_url('home'))->with('success', 'Added to session wishlist! Log in to save permanently.');
+        return $this->response->setJSON([
+            'status'  => 'added',
+            'count'   => count($sessionWishlist),
+            'message' => $userId ? 'Saved to your wishlist!' : 'Added to session wishlist!',
+            'csrf'    => csrf_hash()
+        ]);
     }
 
-        public function WishList()
+    public function WishList()
     {
         $userId = session()->get('user_id');
 
-        // Require sign-in when clicking the WishList button
         if (!$userId) {
             session()->set('redirect_after_login', site_url('wishlist'));
             return redirect()->to(site_url('signin'))->with('error', 'Please sign in to view your wishlist.');
         }
 
-        // Logged-in user: Fetch from Database & keep Session synced
         $wishlistModel = new WishlistModel();
         $data['wishlistItems'] = $wishlistModel->getUserWishlist($userId);
+
         session()->set('wishlist', array_column($data['wishlistItems'], 'product_id'));
 
         return view('WishListView', $data);
@@ -76,18 +97,17 @@ class WishlistController extends BaseController
     {
         $userId = session()->get('user_id');
 
-        // 1. Remove from Session
         $sessionWishlist = session()->get('wishlist') ?? [];
         $sessionWishlist = array_diff($sessionWishlist, [$productId]);
         session()->set('wishlist', array_values($sessionWishlist));
 
-        // 2. Remove from Database
         if ($userId) {
             $wishlistModel = new WishlistModel();
             $wishlistModel->where('user_id', $userId)
                           ->where('product_id', $productId)
                           ->delete();
-                 }
-                 return redirect()->to('wishlist')->with('success', 'Item removed from wishlist.');
+        }
+
+        return redirect()->to('wishlist')->with('success', 'Item removed from wishlist.');
     }
 }

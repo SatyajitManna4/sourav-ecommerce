@@ -19,3 +19,6 @@ $routes->get('logout', 'AuthController::logout');
 $routes->get('wishlist', 'WishlistController::WishList');
 $routes->post('wishlist-add', 'WishlistController::add');
 $routes->post('wishlist/remove/(:num)', 'WishlistController::remove/$1');
+
+$routes->post('wishlist/toggle', 'WishlistController::toggle');
+
