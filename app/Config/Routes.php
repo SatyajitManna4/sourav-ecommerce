@@ -19,9 +19,12 @@ $routes->get('logout', 'AuthController::logout');
 $routes->get('wishlist', 'WishlistController::WishList');
 $routes->post('wishlist-add', 'WishlistController::add');
 $routes->post('wishlist/remove/(:num)', 'WishlistController::remove/$1');
-
 $routes->post('wishlist/toggle', 'WishlistController::toggle');
 
-$routes->get('' ,'AddtocartController::');
+// 4. AJAX Cart Endpoint
+$routes->post('cart/update-qty', 'AddtocartController::updateQty');
 
-
+// 5. Cart Page Routes (Session check is handled inside AddtocartController)
+$routes->get('cart', 'AddtocartController::index');
+$routes->post('cart/update/(:num)', 'AddtocartController::update/$1');
+$routes->post('cart/remove/(:num)', 'AddtocartController::remove/$1');

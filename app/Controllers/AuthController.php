@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\UserModel;
 use App\Models\WishlistModel;
+use App\Models\CartModel;
 
 class AuthController extends BaseController
 {
@@ -33,17 +34,15 @@ class AuthController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Invalid email or password');
         }
 
-
         session()->set([
             'user_id'     => $user['user_id'],
             'islogged_in' => true,
         ]);
 
-
+        // 1. Sync Session Wishlist to Database
         $wishlistModel = new WishlistModel();
         $sessionWishlist = session()->get('wishlist') ?? [];
 
-       
         if (!empty($sessionWishlist)) {
             foreach ($sessionWishlist as $productId) {
                 $exists = $wishlistModel->where('user_id', $user['user_id'])
@@ -58,10 +57,33 @@ class AuthController extends BaseController
             }
         }
 
-        
         $allSavedItems = $wishlistModel->where('user_id', $user['user_id'])->findAll();
         session()->set('wishlist', array_column($allSavedItems, 'product_id'));
 
+        // 2. Sync Session Cart to Database (if guest added items before signing in)
+        $cartModel = new CartModel();
+        $sessionCart = session()->get('cart') ?? []; // format: [product_id => quantity]
+
+        if (!empty($sessionCart)) {
+            foreach ($sessionCart as $productId => $qty) {
+                $existingCartItem = $cartModel->where('user_id', $user['user_id'])
+                    ->where('product_id', $productId)
+                    ->first();
+
+                if ($existingCartItem) {
+                    $cartModel->update($existingCartItem['cart_id'], [
+                        'quantity' => (int) $existingCartItem['quantity'] + (int) $qty,
+                    ]);
+                } else {
+                    $cartModel->insert([
+                        'user_id'    => $user['user_id'],
+                        'product_id' => $productId,
+                        'quantity'   => (int) $qty,
+                    ]);
+                }
+            }
+            session()->remove('cart');
+        }
 
         $redirectUrl = session()->get('redirect_after_login') ?? site_url('home');
         session()->remove('redirect_after_login');

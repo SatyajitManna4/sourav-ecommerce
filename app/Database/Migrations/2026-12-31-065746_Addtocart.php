@@ -31,7 +31,7 @@ class Addtocart extends Migration
                     'unsigned' => true,
                 ],
 
-                'quntity' =>[
+                'quantity' =>[
                     'type' => 'INT',
                     'constraint' => 11,
                     'unsigned' => true,
@@ -47,13 +47,13 @@ class Addtocart extends Migration
             ]
         );
 
-        $this->forge->addKey('cart_id' , true);
+        $this->forge->addPrimaryKey('cart_id');
         $this->forge->addUniqueKey(['user_id' , 'product_id']);
 
         $this->forge->addForeignKey('user_id' , 'users' , 'user_id' , 'CASCADE' );
         $this->forge->addForeignKey('product_id' , 'products' , 'product_id' , 'CASCADE');
 
-        $this->forge->createTable('carts',true);
+        $this->forge->createTable('carts');
 
     }
 

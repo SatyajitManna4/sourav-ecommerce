@@ -134,7 +134,7 @@
                                class="form-control"
                                value="<?= esc(old('user_email')) ?>"
                                placeholder="name@example.com"
-                               required>
+                               >
                     </div>
 
                     <div class="mb-3">
@@ -145,7 +145,7 @@
                                    id="user_password"
                                    class="form-control"
                                    placeholder="Enter your password"
-                                   required>
+                                   >
                             <button type="button"
                                     class="toggle-password-btn"
                                     id="togglePassword"
