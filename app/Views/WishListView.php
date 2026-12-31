@@ -12,13 +12,12 @@
             background-color: #f4f6f9;
         }
 
-        /* Matching Deep Navy Gradient Navbar */
+       
         .custom-navbar {
             background: linear-gradient(135deg, #0f2942 0%, #1d4e89 100%);
             padding: 0.85rem 0;
         }
 
-        /* Pill Buttons & White Hover State */
         .nav-pill-btn {
             border-radius: 50px;
             padding: 0.45rem 1.1rem;
@@ -161,7 +160,7 @@
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <!-- Empty State Card -->
+            
             <div class="empty-state text-center shadow-sm">
                 <i class="fa fa-heart-o text-muted mb-3" style="font-size: 3.5rem;"></i>
                 <h4 class="fw-bold" style="color: #0f2942;">Your wishlist is empty</h4>

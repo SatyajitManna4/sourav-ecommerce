@@ -151,7 +151,7 @@
 
 <input type="hidden" id="csrf_token" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
-<!-- Product Grid -->
+
 <div class="container my-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="fw-bold mb-0" style="color: #0f2942;">Featured Products</h4>

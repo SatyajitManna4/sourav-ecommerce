@@ -43,7 +43,7 @@ class AuthController extends BaseController
         $wishlistModel = new WishlistModel();
         $sessionWishlist = session()->get('wishlist') ?? [];
 
-        // 1. Save any items clicked before login into the database
+       
         if (!empty($sessionWishlist)) {
             foreach ($sessionWishlist as $productId) {
                 $exists = $wishlistModel->where('user_id', $user['user_id'])
@@ -58,7 +58,7 @@ class AuthController extends BaseController
             }
         }
 
-        // 2. Fetch ALL saved wishlist items (previous + newly added) and update session
+        
         $allSavedItems = $wishlistModel->where('user_id', $user['user_id'])->findAll();
         session()->set('wishlist', array_column($allSavedItems, 'product_id'));
 

@@ -22,3 +22,6 @@ $routes->post('wishlist/remove/(:num)', 'WishlistController::remove/$1');
 
 $routes->post('wishlist/toggle', 'WishlistController::toggle');
 
+$routes->get('' ,'AddtocartController::');
+
+

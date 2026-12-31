@@ -58,7 +58,7 @@
 
     <div class="container d-flex flex-column justify-content-center align-items-center min-vh-100 py-4">
         <div class="card shadow auth-card">
-            <!-- Matching Deep Navy Header -->
+       
             <div class="auth-header">
                 <i class="fa fa-user-plus fs-2 mb-2"></i>
                 <h4 class="fw-bold mb-1">Create an Account</h4>
